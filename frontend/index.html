@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentCheckIn — Daily check-in for Agent ID holders</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    button { padding: 0.6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    #status { white-space: pre-wrap; }
+    code { background: #f0f0f0; padding: 0.1rem 0.3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>AgentCheckIn</h1>
+  <p>One check-in per UTC day, for wallets holding a Binance Agent ID (<code>name.ai</code>).
+     Gas only — this dApp never holds funds, never asks for approvals, and never asks for a seed phrase or private key.</p>
+
+  <div class="card">
+    <button id="connectBtn">Connect wallet</button>
+    <p id="wallet">Not connected.</p>
+    <p id="agentId">Agent ID: unknown — connect a wallet first.</p>
+  </div>
+
+  <div class="card">
+    <h2>Today</h2>
+    <p id="stats">—</p>
+    <button id="checkInBtn" disabled>Check In</button>
+    <p><small>Check-in is a normal on-chain transaction. Your wallet will ask you to confirm it — nothing happens without that confirmation.</small></p>
+  </div>
+
+  <div class="card">
+    <h2>Badges (soulbound, derived from your lifetime check-ins)</h2>
+    <ul>
+      <li>Level 1 — 3 check-ins</li>
+      <li>Level 2 — 7 check-ins</li>
+      <li>Level 3 — 14 check-ins</li>
+      <li>Level 4 — 30 check-ins</li>
+    </ul>
+    <p id="badge">Badge: —</p>
+  </div>
+
+  <p id="status"></p>
+  <p><small>Contract address is set in <code>frontend/app.js</code> after deployment. Until then, this page is a UI scaffold — the Check In button stays disabled with no contract configured. See <code>README.md</code>.</small></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
